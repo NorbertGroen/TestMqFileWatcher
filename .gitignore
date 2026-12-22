@@ -1,0 +1,33 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+artifacts/
+
+# IDE / editor
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+*.swp
+
+# NuGet
+*.nupkg
+*.snupkg
+project.lock.json
+
+# Test / coverage
+TestResults/
+*.trx
+coverage*.xml
+
+# Logs
+*.log
+
+# Secrets and local config
+secrets.json
+appsettings.*.local.json
+*.pfx
+.env

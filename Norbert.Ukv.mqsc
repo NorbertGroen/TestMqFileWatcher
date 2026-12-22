@@ -1,0 +1,16 @@
+* Uit te voeren door een MQ-beheerder:  runmqsc QMLAU00 < Norbert.Ukv.mqsc
+* (of plakken in MQ Explorer / de MQ Console, "Run MQSC")
+
+DEFINE QLOCAL('Norbert.Ukv') DESCR('Ukv berichten van TestMqFileWatcher') MAXDEPTH(5000) REPLACE
+
+* Verbinden met de queue manager
+SET AUTHREC OBJTYPE(QMGR) PRINCIPAL('lau-test') AUTHADD(CONNECT, INQ)
+
+* Berichten plaatsen op de queue (voeg GET, BROWSE toe om ook te kunnen lezen)
+SET AUTHREC PROFILE('Norbert.Ukv') OBJTYPE(QUEUE) PRINCIPAL('lau-test') AUTHADD(PUT, INQ)
+
+REFRESH SECURITY TYPE(CONNAUTH)
+
+* Controle
+DISPLAY AUTHREC PROFILE('Norbert.Ukv') OBJTYPE(QUEUE) PRINCIPAL('lau-test')
+DISPLAY AUTHREC OBJTYPE(QMGR) PRINCIPAL('lau-test')
